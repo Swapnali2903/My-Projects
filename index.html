@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>Face Recognition System</h1>
+
+    <button onclick="addFace()">➕ Add a New Face</button>
+    <button onclick="recognizeFace()">🔍 Recognize a Face</button>
+    <button onclick="showFaces()">📋 Show All Known Faces</button>
+    <button onclick="exitApp()">🚪 Exit</button>
+
+    <div id="result"></div>
+
+    <script>
+        function addFace() {
+            let name = prompt("Enter person's name:");
+            let image_path = prompt("Enter image path (e.g., known_faces/image.jpg):");
+
+            fetch("/add_face", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: `name=${name}&image_path=${image_path}`
+            })
+            .then(response => response.json())
+            .then(data => document.getElementById("result").innerHTML = data.message);
+        }
+
+        function recognizeFace() {
+            fetch("/recognize_face")
+            .then(response => response.json())
+            .then(data => document.getElementById("result").innerHTML = data.message);
+        }
+
+        function showFaces() {
+            fetch("/show_faces")
+            .then(response => response.json())
+            .then(data => document.getElementById("result").innerHTML = "Known Faces: " + data.faces.join(", "));
+        }
+
+        function exitApp() {
+            fetch("/exit")
+            .then(response => response.json())
+            .then(data => alert(data.message));
+        }
+    </script>
+</body>
+</html>

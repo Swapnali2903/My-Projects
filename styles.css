@@ -1,0 +1,41 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: url("background.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    padding: 50px;
+}
+
+h1 {
+    color: #ffffff;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+button {
+    display: block;
+    width: 250px;
+    margin: 15px auto;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: rgba(0, 123, 255, 0.8);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background-color: rgba(0, 86, 179, 0.9);
+    transform: scale(1.05);
+}
+
+#result {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 18px;
+    color: yellow;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+}
